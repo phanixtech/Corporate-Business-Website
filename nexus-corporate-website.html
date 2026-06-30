@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NexusB2B — Enterprise software solutions that streamline operations, accelerate growth, and connect your teams. Trusted by 2,400+ companies worldwide.">
+<meta name="keywords" content="enterprise software, B2B solutions, business automation, CRM, analytics, team collaboration">
+<meta property="og:title" content="NexusB2B — Enterprise Solutions That Scale">
+<meta property="og:description" content="Streamline operations, accelerate growth, and connect your teams with NexusB2B.">
+<meta property="og:type" content="website">
+<title>NexusB2B — Enterprise Solutions That Scale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #12243F;
+    --navy-light: #1C3557;
+    --electric: #2563EB;
+    --electric-light: #3B82F6;
+    --electric-pale: #EFF6FF;
+    --teal: #0D9488;
+    --teal-light: #CCFBF1;
+    --amber: #D97706;
+    --amber-light: #FEF3C7;
+    --slate: #475569;
+    --slate-light: #94A3B8;
+    --slate-pale: #F8FAFC;
+    --white: #FFFFFF;
+    --border: #E2E8F0;
+    --border-mid: #CBD5E1;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #94A3B8;
+    --radius-sm: 6px;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+    --shadow-md: 0 4px 16px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.05);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,.1), 0 8px 20px rgba(0,0,0,.06);
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; height: auto; display: block; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  button { cursor: pointer; border: none; font-family: inherit; }
+
+  /* ── UTILITIES ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .container-lg { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 96px 0; }
+  .section-sm { padding: 64px 0; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px;
+    background: var(--electric-pale); color: var(--electric);
+  }
+  .badge.teal { background: var(--teal-light); color: #0F766E; }
+  .badge.amber { background: var(--amber-light); color: #92400E; }
+
+  .section-label {
+    font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--electric); margin-bottom: 16px;
+  }
+
+  h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+  h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+  h3 { font-size: 1.35rem; }
+  h4 { font-size: 1.1rem; }
+
+  .display-serif { font-family: 'Fraunces', serif; }
+  .text-gradient {
+    background: linear-gradient(135deg, #2563EB 0%, #0D9488 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 15px; font-weight: 600; padding: 14px 28px;
+    border-radius: var(--radius-sm); transition: all .2s ease;
+  }
+  .btn-primary {
+    background: var(--electric); color: var(--white);
+  }
+  .btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); box-shadow: 0 8px 25px rgba(37,99,235,.35); }
+  .btn-secondary {
+    background: transparent; color: var(--text-primary);
+    border: 1.5px solid var(--border-mid);
+  }
+  .btn-secondary:hover { border-color: var(--electric); color: var(--electric); background: var(--electric-pale); }
+  .btn-white {
+    background: var(--white); color: var(--navy);
+  }
+  .btn-white:hover { background: #F0F9FF; transform: translateY(-1px); }
+  .btn-ghost { background: rgba(255,255,255,.12); color: var(--white); border: 1.5px solid rgba(255,255,255,.25); }
+  .btn-ghost:hover { background: rgba(255,255,255,.2); }
+  .btn-lg { padding: 17px 36px; font-size: 16px; }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow .3s ease;
+  }
+  .nav.scrolled { box-shadow: var(--shadow-md); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 20px; font-weight: 700; color: var(--navy);
+  }
+  .nav-logo .logo-mark {
+    width: 36px; height: 36px; background: var(--electric);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo .logo-mark svg { width: 20px; height: 20px; }
+  .nav-links { display: flex; align-items: center; gap: 2px; }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: var(--text-secondary);
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    transition: all .15s ease;
+  }
+  .nav-links a:hover { color: var(--text-primary); background: var(--slate-pale); }
+  .nav-ctas { display: flex; align-items: center; gap: 10px; }
+  .nav-ctas .btn { padding: 10px 22px; font-size: 14px; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; cursor: pointer; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: all .3s; }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 70px; left: 0; right: 0; bottom: 0; z-index: 999;
+    background: var(--white); padding: 24px; overflow-y: auto;
+    flex-direction: column; gap: 8px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { padding: 14px 0; font-size: 16px; font-weight: 500; color: var(--text-primary); border-bottom: 1px solid var(--border); }
+  .mobile-menu .btn { margin-top: 16px; justify-content: center; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 160px 0 100px;
+    background: linear-gradient(160deg, #F8FAFC 0%, #EFF6FF 50%, #F0FDFA 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(37,99,235,.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -150px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(13,148,136,.07) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-content { max-width: 580px; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+  .hero-eyebrow .pulse {
+    width: 8px; height: 8px; border-radius: 50%; background: #22C55E;
+    box-shadow: 0 0 0 0 rgba(34,197,94,.4);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34,197,94,.4); }
+    70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+  }
+  .hero-eyebrow span { font-size: 13px; font-weight: 600; color: #16A34A; letter-spacing: .04em; }
+  .hero h1 { margin-bottom: 24px; color: var(--navy); letter-spacing: -.02em; }
+  .hero p { font-size: 18px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 36px; max-width: 480px; }
+  .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .hero-trust { display: flex; align-items: center; gap: 10px; margin-top: 36px; }
+  .hero-trust-avatars { display: flex; }
+  .hero-trust-avatars span {
+    width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid var(--white);
+    background: var(--electric); display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--white); margin-left: -10px;
+  }
+  .hero-trust-avatars span:first-child { margin-left: 0; }
+  .hero-trust-avatars span:nth-child(2) { background: var(--teal); }
+  .hero-trust-avatars span:nth-child(3) { background: #7C3AED; }
+  .hero-trust-avatars span:nth-child(4) { background: var(--amber); }
+  .hero-trust-text { font-size: 13px; color: var(--text-secondary); }
+  .hero-trust-text strong { color: var(--text-primary); }
+
+  .hero-visual { position: relative; }
+  .dashboard-card {
+    background: var(--white); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .dashboard-topbar {
+    background: var(--navy); padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .dashboard-topbar .dots { display: flex; gap: 6px; }
+  .dashboard-topbar .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #EF4444; }
+  .dot-yellow { background: #F59E0B; }
+  .dot-green { background: #22C55E; }
+  .dashboard-topbar .app-name { font-size: 13px; color: rgba(255,255,255,.6); font-weight: 500; }
+  .dashboard-body { padding: 20px; }
+  .dash-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 16px; }
+  .dash-stat {
+    background: var(--slate-pale); border-radius: 8px; padding: 14px;
+    border: 1px solid var(--border);
+  }
+  .dash-stat .label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+  .dash-stat .value { font-size: 20px; font-weight: 700; color: var(--text-primary); }
+  .dash-stat .change { font-size: 11px; color: #16A34A; font-weight: 600; margin-top: 2px; }
+  .dash-stat .change.down { color: #DC2626; }
+  .dash-chart { background: var(--slate-pale); border-radius: 8px; padding: 14px; border: 1px solid var(--border); margin-bottom: 12px; }
+  .dash-chart-title { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 12px; }
+  .chart-bars { display: flex; align-items: flex-end; gap: 6px; height: 70px; }
+  .chart-bar {
+    flex: 1; border-radius: 4px 4px 0 0;
+    background: var(--electric); opacity: .3; transition: opacity .2s;
+  }
+  .chart-bar:hover { opacity: 1; }
+  .chart-bar.active { opacity: 1; }
+  .chart-bar.teal { background: var(--teal); opacity: .8; }
+  .dash-table { background: var(--slate-pale); border-radius: 8px; border: 1px solid var(--border); overflow: hidden; }
+  .dash-table-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 12px;
+  }
+  .dash-table-row:last-child { border-bottom: none; }
+  .dash-table-row .company { font-weight: 600; color: var(--text-primary); }
+  .dash-table-row .status {
+    padding: 3px 8px; border-radius: 100px; font-size: 10px; font-weight: 600;
+  }
+  .status-active { background: #DCFCE7; color: #15803D; }
+  .status-pending { background: #FEF3C7; color: #92400E; }
+  .floating-notif {
+    position: absolute; bottom: -20px; left: -30px;
+    background: var(--white); border-radius: 12px; box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border); padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px; min-width: 220px;
+  }
+  .notif-icon {
+    width: 38px; height: 38px; border-radius: 10px; background: #DCFCE7;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .notif-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .notif-sub { font-size: 11px; color: var(--text-muted); }
+  .floating-metric {
+    position: absolute; top: 30px; right: -25px;
+    background: var(--navy); border-radius: 12px; box-shadow: var(--shadow-lg);
+    padding: 14px 18px; color: var(--white); text-align: center;
+  }
+  .floating-metric .m-val { font-size: 22px; font-weight: 700; }
+  .floating-metric .m-label { font-size: 11px; color: rgba(255,255,255,.6); margin-top: 2px; }
+
+  /* ── LOGOS ── */
+  .logos-section {
+    padding: 48px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    background: var(--slate-pale);
+  }
+  .logos-label { text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 32px; }
+  .logos-track { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 40px 56px; }
+  .logo-pill {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 15px; font-weight: 700; color: var(--slate-light); letter-spacing: -.01em;
+    filter: grayscale(1); opacity: .6; transition: all .2s;
+  }
+  .logo-pill:hover { opacity: 1; filter: none; color: var(--text-primary); }
+  .logo-pill .lp-icon {
+    width: 28px; height: 28px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; color: var(--white);
+  }
+
+  /* ── FEATURES ── */
+  .features { background: var(--white); }
+  .features-header { text-align: center; max-width: 640px; margin: 0 auto 72px; }
+  .features-header p { font-size: 18px; color: var(--text-secondary); margin-top: 16px; line-height: 1.7; }
+  .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .feature-card {
+    padding: 32px; border-radius: var(--radius-lg); border: 1.5px solid var(--border);
+    transition: all .25s ease; position: relative; overflow: hidden;
+    background: var(--white);
+  }
+  .feature-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--electric), var(--teal));
+    opacity: 0; transition: opacity .25s;
+  }
+  .feature-card:hover { border-color: var(--electric); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-icon {
+    width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .fi-blue { background: var(--electric-pale); }
+  .fi-teal { background: var(--teal-light); }
+  .fi-amber { background: var(--amber-light); }
+  .fi-purple { background: #F5F3FF; }
+  .fi-red { background: #FEF2F2; }
+  .fi-green { background: #F0FDF4; }
+  .feature-card h3 { margin-bottom: 10px; color: var(--text-primary); }
+  .feature-card p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+  .feature-card .feature-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; font-weight: 600; color: var(--electric); margin-top: 18px;
+    transition: gap .15s;
+  }
+  .feature-card:hover .feature-link { gap: 10px; }
+
+  /* ── HOW IT WORKS ── */
+  .how-it-works { background: var(--slate-pale); }
+  .hiw-header { text-align: center; max-width: 580px; margin: 0 auto 72px; }
+  .hiw-header p { font-size: 17px; color: var(--text-secondary); margin-top: 14px; }
+  .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; position: relative; }
+  .steps::before {
+    content: '';
+    position: absolute; top: 36px; left: 12.5%; right: 12.5%; height: 2px;
+    background: linear-gradient(90deg, var(--electric), var(--teal));
+    z-index: 0;
+  }
+  .step { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+  .step-number {
+    width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 24px;
+    background: var(--white); border: 2px solid var(--electric);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; color: var(--electric);
+    box-shadow: 0 0 0 6px var(--slate-pale), 0 0 0 8px var(--border);
+  }
+  .step h4 { color: var(--text-primary); margin-bottom: 8px; }
+  .step p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+
+  /* ── STATS ── */
+  .stats-section { background: var(--navy); padding: 80px 0; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; }
+  .stat-item { text-align: center; padding: 40px 24px; position: relative; }
+  .stat-item::after {
+    content: ''; position: absolute; right: 0; top: 25%; bottom: 25%;
+    width: 1px; background: rgba(255,255,255,.12);
+  }
+  .stat-item:last-child::after { display: none; }
+  .stat-number { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; color: var(--white); line-height: 1; margin-bottom: 8px; }
+  .stat-number span { color: var(--electric-light); }
+  .stat-label { font-size: 14px; color: rgba(255,255,255,.55); font-weight: 500; line-height: 1.5; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--white); }
+  .testimonials-header { text-align: center; max-width: 560px; margin: 0 auto 64px; }
+  .testimonials-header p { font-size: 17px; color: var(--text-secondary); margin-top: 14px; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .testimonial-card {
+    background: var(--slate-pale); border-radius: var(--radius-lg);
+    padding: 32px; border: 1.5px solid var(--border); transition: all .2s;
+  }
+  .testimonial-card:hover { border-color: var(--electric-light); box-shadow: var(--shadow-md); }
+  .testimonial-stars { display: flex; gap: 3px; margin-bottom: 18px; }
+  .star { color: #F59E0B; font-size: 16px; }
+  .testimonial-text { font-size: 15px; line-height: 1.75; color: var(--text-secondary); margin-bottom: 24px; font-style: italic; }
+  .testimonial-text::before { content: '\201C'; font-size: 24px; color: var(--electric); font-style: normal; line-height: 0; vertical-align: -.4em; margin-right: 3px; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--white); flex-shrink: 0;
+  }
+  .author-name { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+  .author-role { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--slate-pale); }
+  .pricing-header { text-align: center; max-width: 560px; margin: 0 auto 64px; }
+  .pricing-header p { font-size: 17px; color: var(--text-secondary); margin-top: 14px; }
+  .pricing-toggle { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 48px; }
+  .toggle-label { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+  .toggle-switch {
+    width: 52px; height: 28px; background: var(--electric); border-radius: 100px;
+    cursor: pointer; position: relative; transition: background .2s;
+  }
+  .toggle-switch::after {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: 22px; height: 22px; border-radius: 50%; background: var(--white);
+    transition: transform .2s; transform: translateX(0);
+  }
+  .toggle-switch.annual::after { transform: translateX(24px); }
+  .toggle-save { font-size: 11px; font-weight: 700; color: #16A34A; background: #DCFCE7; padding: 3px 8px; border-radius: 100px; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .pricing-card {
+    background: var(--white); border-radius: var(--radius-lg); padding: 36px;
+    border: 1.5px solid var(--border); transition: all .2s; position: relative;
+  }
+  .pricing-card.featured {
+    border-color: var(--electric); box-shadow: 0 0 0 4px rgba(37,99,235,.08);
+    transform: scale(1.02);
+  }
+  .popular-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--electric); color: var(--white);
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 100px;
+  }
+  .plan-name { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .plan-price { margin-bottom: 6px; }
+  .plan-price .amount { font-size: 3rem; font-weight: 800; color: var(--text-primary); line-height: 1; }
+  .plan-price .period { font-size: 15px; color: var(--text-muted); margin-left: 4px; }
+  .plan-desc { font-size: 14px; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.6; }
+  .plan-divider { height: 1px; background: var(--border); margin-bottom: 24px; }
+  .plan-features { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .plan-feature { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-secondary); }
+  .check-icon { width: 18px; height: 18px; border-radius: 50%; background: #DCFCE7; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .check-icon svg { width: 10px; height: 10px; }
+  .pricing-card .btn { width: 100%; justify-content: center; }
+
+  /* ── INTEGRATIONS ── */
+  .integrations { background: var(--white); }
+  .int-header { text-align: center; max-width: 560px; margin: 0 auto 64px; }
+  .int-header p { font-size: 17px; color: var(--text-secondary); margin-top: 14px; }
+  .int-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 16px; margin-bottom: 40px; }
+  .int-item {
+    aspect-ratio: 1; background: var(--slate-pale); border-radius: var(--radius);
+    border: 1.5px solid var(--border); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+    transition: all .2s; cursor: pointer;
+  }
+  .int-item:hover { border-color: var(--electric); background: var(--electric-pale); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .int-logo {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; color: var(--white);
+  }
+  .int-name { font-size: 11px; font-weight: 600; color: var(--text-secondary); }
+  .int-cta { text-align: center; }
+
+  /* ── SECURITY ── */
+  .security { background: var(--navy); color: var(--white); }
+  .security-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .security-content .section-label { color: var(--teal); }
+  .security-content h2 { color: var(--white); margin-bottom: 20px; }
+  .security-content p { color: rgba(255,255,255,.65); font-size: 17px; line-height: 1.75; margin-bottom: 32px; }
+  .security-badges { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sec-badge {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+    border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 600; color: var(--white);
+  }
+  .security-features { display: flex; flex-direction: column; gap: 16px; }
+  .sec-feature {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .sec-icon {
+    width: 44px; height: 44px; border-radius: 10px; background: rgba(37,99,235,.3);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .sec-feature h4 { color: var(--white); margin-bottom: 4px; font-size: 15px; }
+  .sec-feature p { font-size: 13px; color: rgba(255,255,255,.55); line-height: 1.6; }
+
+  /* ── BLOG / RESOURCES ── */
+  .resources { background: var(--slate-pale); }
+  .resources-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+  .resources-header h2 { max-width: 400px; }
+  .blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .blog-card {
+    background: var(--white); border-radius: var(--radius-lg); overflow: hidden;
+    border: 1.5px solid var(--border); transition: all .2s;
+  }
+  .blog-card:hover { border-color: var(--electric-light); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .blog-thumb {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    font-size: 48px; position: relative; overflow: hidden;
+  }
+  .blog-thumb-bg { position: absolute; inset: 0; }
+  .blog-thumb-emoji { position: relative; z-index: 1; font-size: 48px; }
+  .blog-body { padding: 24px; }
+  .blog-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .blog-tag { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; }
+  .tag-blue { background: var(--electric-pale); color: var(--electric); }
+  .tag-teal { background: var(--teal-light); color: #0F766E; }
+  .tag-amber { background: var(--amber-light); color: #92400E; }
+  .blog-date { font-size: 12px; color: var(--text-muted); }
+  .blog-card h3 { font-size: 16px; margin-bottom: 10px; color: var(--text-primary); line-height: 1.4; }
+  .blog-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 16px; }
+  .blog-read { font-size: 13px; font-weight: 600; color: var(--electric); display: flex; align-items: center; gap: 5px; }
+
+  /* ── LEAD CAPTURE / CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    padding: 100px 0; position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(37,99,235,.2) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+  .cta-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+  .cta-content h2 { color: var(--white); margin-bottom: 16px; }
+  .cta-content p { color: rgba(255,255,255,.65); font-size: 17px; line-height: 1.75; margin-bottom: 28px; }
+  .cta-features { display: flex; flex-direction: column; gap: 12px; }
+  .cta-feature { display: flex; align-items: center; gap: 10px; font-size: 15px; color: rgba(255,255,255,.8); }
+  .cta-check { width: 20px; height: 20px; border-radius: 50%; background: rgba(34,197,94,.3); border: 1.5px solid rgba(34,197,94,.5); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  /* Lead Form */
+  .lead-form {
+    background: var(--white); border-radius: 20px; padding: 40px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.3);
+  }
+  .lead-form h3 { color: var(--text-primary); margin-bottom: 6px; font-size: 1.4rem; }
+  .lead-form .form-subtitle { font-size: 14px; color: var(--text-secondary); margin-bottom: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-group { margin-bottom: 14px; }
+  .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+  .form-input {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    font-size: 14px; font-family: inherit; color: var(--text-primary);
+    background: var(--white); transition: border-color .2s;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--electric); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+  .form-input::placeholder { color: var(--text-muted); }
+  .form-select {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    font-size: 14px; font-family: inherit; color: var(--text-primary);
+    background: var(--white); transition: border-color .2s; outline: none; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center;
+  }
+  .form-select:focus { border-color: var(--electric); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+  .form-checkbox { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; }
+  .form-checkbox input { margin-top: 3px; accent-color: var(--electric); }
+  .form-checkbox label { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+  .form-checkbox a { color: var(--electric); }
+  .form-submit { width: 100%; padding: 15px; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; border-radius: var(--radius-sm); border: none; background: var(--electric); color: var(--white); transition: all .2s; }
+  .form-submit:hover { background: #1D4ED8; transform: translateY(-1px); box-shadow: 0 8px 25px rgba(37,99,235,.35); }
+  .form-trust { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; font-size: 12px; color: var(--text-muted); }
+
+  /* Success state */
+  .form-success { display: none; text-align: center; padding: 20px; }
+  .form-success .success-icon { width: 64px; height: 64px; background: #DCFCE7; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; }
+  .form-success h3 { color: var(--text-primary); margin-bottom: 8px; }
+  .form-success p { color: var(--text-secondary); font-size: 15px; }
+
+  /* ── FAQ ── */
+  .faq-section { background: var(--white); }
+  .faq-header { text-align: center; max-width: 500px; margin: 0 auto 56px; }
+  .faq-header p { font-size: 17px; color: var(--text-secondary); margin-top: 14px; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 900px; margin: 0 auto; }
+  .faq-item {
+    background: var(--slate-pale); border-radius: var(--radius); border: 1.5px solid var(--border);
+    overflow: hidden;
+  }
+  .faq-question {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 24px; cursor: pointer; transition: background .15s;
+    font-size: 15px; font-weight: 600; color: var(--text-primary);
+  }
+  .faq-question:hover { background: var(--border); }
+  .faq-icon { width: 24px; height: 24px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .2s; }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .35s ease; }
+  .faq-answer-inner { padding: 0 24px 20px; font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+  .faq-item.open .faq-answer { max-height: 300px; }
+  .faq-item.open .faq-icon { background: var(--electric); transform: rotate(45deg); }
+  .faq-item.open .faq-icon svg { stroke: white; }
+
+  /* ── FOOTER ── */
+  .footer { background: var(--navy); color: var(--white); padding: 80px 0 0; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 64px; }
+  .footer-brand .nav-logo { color: var(--white); margin-bottom: 16px; }
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,.5); line-height: 1.75; max-width: 240px; margin-bottom: 24px; }
+  .social-links { display: flex; gap: 10px; }
+  .social-link {
+    width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,.5); font-size: 14px; transition: all .2s; text-decoration: none;
+  }
+  .social-link:hover { background: var(--electric); border-color: var(--electric); color: var(--white); }
+  .footer-col h5 { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 16px; }
+  .footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,.6); margin-bottom: 10px; transition: color .15s; }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.1); padding: 24px 0;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,.35);
+  }
+  .footer-bottom a { color: rgba(255,255,255,.4); transition: color .15s; }
+  .footer-bottom a:hover { color: var(--white); }
+  .footer-legal { display: flex; gap: 24px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .features-grid { grid-template-columns: repeat(2,1fr); }
+    .int-grid { grid-template-columns: repeat(4,1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .steps { grid-template-columns: repeat(2,1fr); gap: 40px; }
+    .steps::before { display: none; }
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .stat-item:nth-child(2)::after { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    .pricing-card.featured { transform: none; }
+    .cta-inner { grid-template-columns: 1fr; gap: 48px; }
+    .security-inner { grid-template-columns: 1fr; gap: 48px; }
+    .resources-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+    .blog-grid { grid-template-columns: 1fr 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .nav-links, .nav-ctas { display: none; }
+    .hamburger { display: flex; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .section { padding: 64px 0; }
+    h2 { font-size: 1.7rem; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stat-item::after { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .int-grid { grid-template-columns: repeat(3,1fr); }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .footer-legal { flex-wrap: wrap; justify-content: center; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAV ═══════════════════════════ -->
+<nav class="nav" id="main-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 20 20" fill="none">
+          <rect x="2" y="2" width="7" height="7" rx="1.5" fill="white"/>
+          <rect x="11" y="2" width="7" height="7" rx="1.5" fill="white" opacity=".6"/>
+          <rect x="2" y="11" width="7" height="7" rx="1.5" fill="white" opacity=".6"/>
+          <rect x="11" y="11" width="7" height="7" rx="1.5" fill="white"/>
+        </svg>
+      </div>
+      NexusB2B
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#integrations">Integrations</a>
+      <a href="#resources">Resources</a>
+    </div>
+    <div class="nav-ctas">
+      <a href="#" class="btn btn-secondary">Sign in</a>
+      <a href="#demo" class="btn btn-primary">Get a demo</a>
+    </div>
+    <div class="hamburger" id="hamburger" role="button" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#features">Features</a>
+  <a href="#how-it-works">How it works</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#integrations">Integrations</a>
+  <a href="#resources">Resources</a>
+  <a href="#" class="btn btn-secondary">Sign in</a>
+  <a href="#demo" class="btn btn-primary">Get a demo →</a>
+</div>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content reveal">
+        <div class="hero-eyebrow">
+          <div class="pulse"></div>
+          <span>Now serving 2,400+ enterprise teams</span>
+        </div>
+        <h1>The operating system for <span class="display-serif text-gradient">modern B2B teams</span></h1>
+        <p>NexusB2B unifies your CRM, analytics, and workflows into one intelligent platform — so your team spends less time toggling between tools and more time closing deals.</p>
+        <div class="hero-actions">
+          <a href="#demo" class="btn btn-primary btn-lg">Start free trial <span>→</span></a>
+          <a href="#features" class="btn btn-secondary btn-lg">See how it works</a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-avatars">
+            <span>JM</span><span>SR</span><span>AK</span><span>+</span>
+          </div>
+          <div class="hero-trust-text"><strong>2,400+</strong> teams already onboarded · <strong>4.9★</strong> average rating</div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal reveal-delay-2">
+        <div class="dashboard-card">
+          <div class="dashboard-topbar">
+            <div class="dots">
+              <div class="dot dot-red"></div>
+              <div class="dot dot-yellow"></div>
+              <div class="dot dot-green"></div>
+            </div>
+            <span class="app-name">NexusB2B — Dashboard</span>
+            <span></span>
+          </div>
+          <div class="dashboard-body">
+            <div class="dash-stats">
+              <div class="dash-stat">
+                <div class="label">MRR</div>
+                <div class="value">$84.2K</div>
+                <div class="change">↑ 18.4%</div>
+              </div>
+              <div class="dash-stat">
+                <div class="label">Open Deals</div>
+                <div class="value">142</div>
+                <div class="change">↑ 7.1%</div>
+              </div>
+              <div class="dash-stat">
+                <div class="label">Churn Rate</div>
+                <div class="value">1.2%</div>
+                <div class="change down">↓ 0.3%</div>
+              </div>
+            </div>
+            <div class="dash-chart">
+              <div class="dash-chart-title">Revenue vs Target · Q2 2025</div>
+              <div class="chart-bars">
+                <div class="chart-bar" style="height:40%"></div>
+                <div class="chart-bar teal" style="height:55%"></div>
+                <div class="chart-bar" style="height:48%"></div>
+                <div class="chart-bar teal" style="height:70%"></div>
+                <div class="chart-bar" style="height:60%"></div>
+                <div class="chart-bar teal" style="height:85%"></div>
+                <div class="chart-bar active" style="height:100%"></div>
+                <div class="chart-bar teal" style="height:78%"></div>
+              </div>
+            </div>
+            <div class="dash-table">
+              <div class="dash-table-row">
+                <span class="company">Acme Corp</span>
+                <span>$24,000</span>
+                <span class="status status-active">Active</span>
+              </div>
+              <div class="dash-table-row">
+                <span class="company">TechFlow Inc</span>
+                <span>$18,500</span>
+                <span class="status status-pending">Pending</span>
+              </div>
+              <div class="dash-table-row">
+                <span class="company">GlobalSync</span>
+                <span>$31,200</span>
+                <span class="status status-active">Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-notif">
+          <div class="notif-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <div class="notif-title">New deal closed!</div>
+            <div class="notif-sub">Meridian SaaS · $42,000 ARR</div>
+          </div>
+        </div>
+        <div class="floating-metric">
+          <div class="m-val">98.9%</div>
+          <div class="m-label">Uptime SLA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ LOGOS ═══════════════════════════ -->
+<section class="logos-section">
+  <div class="container">
+    <div class="logos-label">Trusted by industry-leading companies</div>
+    <div class="logos-track">
+      <div class="logo-pill"><div class="lp-icon" style="background:#0052CC;">A</div>Atlassian</div>
+      <div class="logo-pill"><div class="lp-icon" style="background:#FF6900;">S</div>Shopify</div>
+      <div class="logo-pill"><div class="lp-icon" style="background:#00BFA5;">Z</div>Zendesk</div>
+      <div class="logo-pill"><div class="lp-icon" style="background:#4285F4;">G</div>Google</div>
+      <div class="logo-pill"><div class="lp-icon" style="background:#7B68EE;">H</div>HubSpot</div>
+      <div class="logo-pill"><div class="lp-icon" style="background:#000000;">S</div>Stripe</div>
+      <div class="logo-pill"><div class="lp-icon" style="background:#FF4500;">R</div>Reddit</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FEATURES ═══════════════════════════ -->
+<section class="features section" id="features">
+  <div class="container">
+    <div class="features-header reveal">
+      <div class="section-label">Platform Features</div>
+      <h2>Everything your revenue team needs, <span class="display-serif text-gradient">nothing they don't</span></h2>
+      <p>From first touch to renewal, NexusB2B gives every member of your go-to-market team the tools to move faster and work smarter.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon fi-blue">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Unified CRM</h3>
+        <p>All your contacts, deals, and activities in one place. Custom pipelines adapt to your exact sales process — not the other way around.</p>
+        <div class="feature-link">Explore CRM <span>→</span></div>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon fi-teal">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Revenue Analytics</h3>
+        <p>Real-time dashboards with predictive forecasting. Know which deals will close before your reps do — and coach accordingly.</p>
+        <div class="feature-link">Explore Analytics <span>→</span></div>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon fi-amber">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Workflow Automation</h3>
+        <p>Build multi-step automations without writing a line of code. Trigger actions across tools based on any deal, contact, or company event.</p>
+        <div class="feature-link">Explore Automation <span>→</span></div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon fi-purple">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Team Collaboration</h3>
+        <p>Shared inboxes, deal rooms, and task assignments keep every stakeholder in sync. No more chasing updates across Slack threads.</p>
+        <div class="feature-link">Explore Collaboration <span>→</span></div>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon fi-red">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3>AI-Powered Insights</h3>
+        <p>Surface the right accounts at the right time. Our AI scores leads, predicts churn, and recommends next best actions — automatically.</p>
+        <div class="feature-link">Explore AI Features <span>→</span></div>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon fi-green">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <h3>Revenue Intelligence</h3>
+        <p>Automatically capture every email, call, and meeting. Get deal health scores and conversation intelligence without manual data entry.</p>
+        <div class="feature-link">Explore Intelligence <span>→</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ HOW IT WORKS ═══════════════════════════ -->
+<section class="how-it-works section" id="how-it-works">
+  <div class="container">
+    <div class="hiw-header reveal">
+      <div class="section-label">How It Works</div>
+      <h2>Up and running in <span class="display-serif text-gradient">under 30 minutes</span></h2>
+      <p>Our onboarding team handles the heavy lifting. You're live before lunch.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-number">1</div>
+        <h4>Connect your data</h4>
+        <p>Import from Salesforce, HubSpot, spreadsheets, or any CRM. Our migration wizard maps your fields automatically.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-number">2</div>
+        <h4>Configure your pipeline</h4>
+        <p>Drag-and-drop pipeline builder. Set stages, probability weights, and required fields in minutes.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-number">3</div>
+        <h4>Invite your team</h4>
+        <p>Role-based access, territory management, and permissions. Your admin sets rules once; the platform enforces them everywhere.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-number">4</div>
+        <h4>Watch revenue grow</h4>
+        <p>Real-time forecasts, AI coaching, and automation do the heavy lifting. Your reps focus on selling, not admin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ STATS ═══════════════════════════ -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number">2<span>,4</span>00<span>+</span></div>
+        <div class="stat-label">Companies powered by NexusB2B globally</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-number"><span>$</span>4.2<span>B</span></div>
+        <div class="stat-label">Revenue managed through our platform annually</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-number">38<span>%</span></div>
+        <div class="stat-label">Average increase in win rates after 90 days</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-number">98.9<span>%</span></div>
+        <div class="stat-label">Uptime SLA guaranteed — enterprise grade reliability</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TESTIMONIALS ═══════════════════════════ -->
+<section class="testimonials section" id="testimonials">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <div class="section-label">Customer Stories</div>
+      <h2>The teams behind the <span class="display-serif text-gradient">numbers</span></h2>
+      <p>Don't take our word for it — here's what revenue leaders say after switching to NexusB2B.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">We replaced three separate tools with NexusB2B and our reps actually love using it. Deal velocity is up 34% in the first quarter alone.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#2563EB;">SM</div>
+          <div>
+            <div class="author-name">Sarah Mitchell</div>
+            <div class="author-role">VP of Sales · Cloudbridge Technologies</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">The AI forecasting is genuinely accurate. We used to spend 2 hours in pipeline reviews; now it's 20 minutes and we actually make decisions instead of just reviewing data.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#0D9488;">DR</div>
+          <div>
+            <div class="author-name">David Reyes</div>
+            <div class="author-role">Chief Revenue Officer · Momentum Labs</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">Onboarding took 3 weeks, not 3 months. Their migration team was incredible, and our team hit quota in month one post-switch — that never happens with a new CRM.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#7C3AED;">PL</div>
+          <div>
+            <div class="author-name">Priya Lakshmanan</div>
+            <div class="author-role">Head of Revenue Ops · ScaleStack</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PRICING ═══════════════════════════ -->
+<section class="pricing section" id="pricing">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <div class="section-label">Pricing</div>
+      <h2>Simple pricing, <span class="display-serif text-gradient">no surprises</span></h2>
+      <p>Every plan includes onboarding, support, and unlimited data import. Pay for seats, not features.</p>
+    </div>
+    <div class="pricing-toggle reveal">
+      <span class="toggle-label">Monthly</span>
+      <div class="toggle-switch annual" id="billing-toggle"></div>
+      <span class="toggle-label">Annual</span>
+      <span class="toggle-save">Save 20%</span>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">
+          <span class="amount" data-monthly="49" data-annual="39">$39</span>
+          <span class="period">/ seat / mo</span>
+        </div>
+        <p class="plan-desc">Perfect for small sales teams getting started with a modern CRM.</p>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>Up to 10 seats</div>
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>Core CRM & pipeline</div>
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>Email integration</div>
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>Standard reporting</div>
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>5 automations</div>
+        </div>
+        <a href="#demo" class="btn btn-secondary">Start free trial</a>
+      </div>
+      <div class="pricing-card featured reveal reveal-delay-1">
+        <div class="popular-badge">Most popular</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-price">
+          <span class="amount" data-monthly="99" data-annual="79">$79</span>
+          <span class="period">/ seat / mo</span>
+        </div>
+        <p class="plan-desc">The complete platform for scaling revenue teams who want to win more deals faster.</p>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>Unlimited seats</div>
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>Everything in Starter</div>
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>AI forecasting & scoring</div>
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>Revenue analytics suite</div>
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>Unlimited automations</div>
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>Priority support</div>
+        </div>
+        <a href="#demo" class="btn btn-primary">Start free trial</a>
+      </div>
+      <div class="pricing-card reveal reveal-delay-2">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">
+          <span class="amount">Custom</span>
+        </div>
+        <p class="plan-desc">Tailored for large organizations with complex workflows, security, and compliance needs.</p>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>Everything in Growth</div>
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>SSO / SAML / SCIM</div>
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>Custom data residency</div>
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>SLA guarantees</div>
+          <div class="plan-feature"><div class="check-icon"><svg viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></div>Dedicated CSM</div>
+        </div>
+        <a href="#demo" class="btn btn-secondary">Talk to sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ INTEGRATIONS ═══════════════════════════ -->
+<section class="integrations section" id="integrations">
+  <div class="container">
+    <div class="int-header reveal">
+      <div class="section-label">Integrations</div>
+      <h2>Plays well with your <span class="display-serif text-gradient">entire stack</span></h2>
+      <p>150+ native integrations mean NexusB2B fits into how your team already works — on day one.</p>
+    </div>
+    <div class="int-grid reveal">
+      <div class="int-item"><div class="int-logo" style="background:#4285F4;">G</div><div class="int-name">Gmail</div></div>
+      <div class="int-item"><div class="int-logo" style="background:#4A154B;">S</div><div class="int-name">Slack</div></div>
+      <div class="int-item"><div class="int-logo" style="background:#0052CC;">J</div><div class="int-name">Jira</div></div>
+      <div class="int-item"><div class="int-logo" style="background:#635BFF;">S</div><div class="int-name">Stripe</div></div>
+      <div class="int-item"><div class="int-logo" style="background:#00BEA4;">Z</div><div class="int-name">Zoom</div></div>
+      <div class="int-item"><div class="int-logo" style="background:#FF6900;">S</div><div class="int-name">Shopify</div></div>
+      <div class="int-item"><div class="int-logo" style="background:#0078D4;">O</div><div class="int-name">Outlook</div></div>
+      <div class="int-item"><div class="int-logo" style="background:#EA4335;">G</div><div class="int-name">Calendar</div></div>
+      <div class="int-item"><div class="int-logo" style="background:#172B4D;">G</div><div class="int-name">GitHub</div></div>
+      <div class="int-item"><div class="int-logo" style="background:#FF3B30;">Z</div><div class="int-name">Zendesk</div></div>
+      <div class="int-item"><div class="int-logo" style="background:#FBBC04; color:#333;">G</div><div class="int-name">Drive</div></div>
+      <div class="int-item"><div class="int-logo" style="background:#5865F2;">D</div><div class="int-name">Discord</div></div>
+    </div>
+    <div class="int-cta reveal">
+      <a href="#" class="btn btn-secondary">Browse all 150+ integrations →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ SECURITY ═══════════════════════════ -->
+<section class="security section" id="security">
+  <div class="container">
+    <div class="security-inner">
+      <div class="security-content reveal">
+        <div class="section-label">Security & Compliance</div>
+        <h2>Enterprise-grade security, built in from day one</h2>
+        <p>Your customer data is your most valuable asset. NexusB2B is built with security as a core feature — not an add-on — with SOC 2 Type II certification, GDPR compliance, and end-to-end encryption.</p>
+        <div class="security-badges">
+          <div class="sec-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            SOC 2 Type II
+          </div>
+          <div class="sec-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            GDPR Ready
+          </div>
+          <div class="sec-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            99.9% Uptime
+          </div>
+          <div class="sec-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            ISO 27001
+          </div>
+        </div>
+      </div>
+      <div class="security-features reveal reveal-delay-1">
+        <div class="sec-feature">
+          <div class="sec-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <h4>End-to-end encryption</h4>
+            <p>All data encrypted at rest (AES-256) and in transit (TLS 1.3). Zero-knowledge architecture means even we can't read your data.</p>
+          </div>
+        </div>
+        <div class="sec-feature">
+          <div class="sec-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h4>Role-based access control</h4>
+            <p>Granular permissions down to the field level. Territory management, data masking, and audit logs included in every plan.</p>
+          </div>
+        </div>
+        <div class="sec-feature">
+          <div class="sec-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h4>Continuous security monitoring</h4>
+            <p>24/7 automated threat detection, penetration testing, and a dedicated security incident response team on standby.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ BLOG / RESOURCES ═══════════════════════════ -->
+<section class="resources section" id="resources">
+  <div class="container">
+    <div class="resources-header reveal">
+      <div>
+        <div class="section-label">Resources</div>
+        <h2>Insights from the<br><span class="display-serif text-gradient">revenue front lines</span></h2>
+      </div>
+      <a href="#" class="btn btn-secondary">View all articles →</a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal">
+        <div class="blog-thumb"><div class="blog-thumb-bg" style="background: linear-gradient(135deg,#EFF6FF,#DBEAFE);"></div><div class="blog-thumb-emoji">📊</div></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag tag-blue">Analytics</span><span class="blog-date">Jun 12, 2025</span></div>
+          <h3>Why most revenue forecasts are wrong — and how to fix yours</h3>
+          <p>CROs share the three forecast hygiene habits that changed their quarter-close confidence from 60% to 94%.</p>
+          <div class="blog-read">Read article <span>→</span></div>
+        </div>
+      </div>
+      <div class="blog-card reveal reveal-delay-1">
+        <div class="blog-thumb"><div class="blog-thumb-bg" style="background: linear-gradient(135deg,#F0FDFA,#CCFBF1);"></div><div class="blog-thumb-emoji">🤖</div></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag tag-teal">AI & Automation</span><span class="blog-date">May 28, 2025</span></div>
+          <h3>The 5 automations every SDR team should set up this week</h3>
+          <p>From lead routing to follow-up sequences, these automations save 4+ hours per rep per week on average.</p>
+          <div class="blog-read">Read article <span>→</span></div>
+        </div>
+      </div>
+      <div class="blog-card reveal reveal-delay-2">
+        <div class="blog-thumb"><div class="blog-thumb-bg" style="background: linear-gradient(135deg,#FFFBEB,#FEF3C7);"></div><div class="blog-thumb-emoji">🏆</div></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag tag-amber">Sales Strategy</span><span class="blog-date">May 14, 2025</span></div>
+          <h3>How Meridian SaaS grew ARR by 140% in 12 months</h3>
+          <p>A deep dive into the playbook — and the operational changes — that turned their stagnant pipeline into a growth engine.</p>
+          <div class="blog-read">Read case study <span>→</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD CAPTURE -->
+<section class="cta-section" id="demo">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-content reveal">
+        <div class="badge" style="background:rgba(255,255,255,.1); color:rgba(255,255,255,.8); margin-bottom:20px;">Free 14-day trial · No credit card</div>
+        <h2>Ready to build a revenue machine?</h2>
+        <p>Join 2,400+ B2B teams who use NexusB2B to forecast with confidence, close deals faster, and keep customers longer.</p>
+        <div class="cta-features">
+          <div class="cta-feature"><div class="cta-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/></svg></div>Setup in under 30 minutes</div>
+          <div class="cta-feature"><div class="cta-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/></svg></div>Dedicated onboarding specialist</div>
+          <div class="cta-feature"><div class="cta-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/></svg></div>Free data migration from any CRM</div>
+          <div class="cta-feature"><div class="cta-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/></svg></div>Cancel any time, no questions asked</div>
+        </div>
+      </div>
+      <div class="lead-form reveal reveal-delay-1">
+        <div id="form-body">
+          <h3>Book a personalized demo</h3>
+          <p class="form-subtitle">See NexusB2B with your own data in 30 minutes.</p>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0"><label class="form-label" for="fname">First name</label><input class="form-input" type="text" id="fname" placeholder="Sarah" required></div>
+            <div class="form-group" style="margin-bottom:0"><label class="form-label" for="lname">Last name</label><input class="form-input" type="text" id="lname" placeholder="Mitchell" required></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="email">Work email</label><input class="form-input" type="email" id="email" placeholder="sarah@company.com" required></div>
+          <div class="form-group"><label class="form-label" for="company">Company name</label><input class="form-input" type="text" id="company" placeholder="Acme Corp" required></div>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0"><label class="form-label" for="size">Team size</label>
+              <select class="form-select" id="size"><option value="">Select…</option><option>1–10</option><option>11–50</option><option>51–200</option><option>201–500</option><option>500+</option></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0"><label class="form-label" for="role">Your role</label>
+              <select class="form-select" id="role"><option value="">Select…</option><option>VP / Director of Sales</option><option>CRO / CEO</option><option>Revenue Ops</option><option>Account Executive</option><option>Other</option></select>
+            </div>
+          </div>
+          <div class="form-checkbox" style="margin-top:16px;"><input type="checkbox" id="consent" checked><label for="consent">I agree to receive product updates and marketing communications. <a href="#">Privacy policy</a>.</label></div>
+          <button class="form-submit" id="form-submit-btn" type="button">Book my demo →</button>
+          <div class="form-trust"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Your data is encrypted and never sold</div>
+        </div>
+        <div class="form-success" id="form-success" style="display:none;">
+          <div class="success-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h3>You're booked!</h3>
+          <p>Check your inbox for a confirmation email with next steps.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section section" id="faq">
+  <div class="container">
+    <div class="faq-header reveal">
+      <div class="section-label">FAQ</div>
+      <h2>Common <span class="display-serif text-gradient">questions</span></h2>
+      <p>Everything you need to know before making the switch.</p>
+    </div>
+    <div class="faq-grid reveal">
+      <div class="faq-item"><div class="faq-question">How long does migration take?<div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div><div class="faq-answer"><div class="faq-answer-inner">Most teams are fully migrated in under a week. Our migration team handles all data mapping, deduplication, and historical import from Salesforce, HubSpot, Pipedrive, and dozens of other CRMs.</div></div></div>
+      <div class="faq-item"><div class="faq-question">Do you offer a free trial?<div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div><div class="faq-answer"><div class="faq-answer-inner">Yes — 14 days free, no credit card required. Your trial includes all Growth features and access to your onboarding specialist so you can evaluate with your real data.</div></div></div>
+      <div class="faq-item"><div class="faq-question">What support is included?<div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div><div class="faq-answer"><div class="faq-answer-inner">All plans include live chat support (2-hour response), a comprehensive help center, and onboarding sessions. Growth and Enterprise add phone support and a dedicated Customer Success Manager.</div></div></div>
+      <div class="faq-item"><div class="faq-question">Can I add or remove seats mid-cycle?<div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div><div class="faq-answer"><div class="faq-answer-inner">Absolutely. Add seats any time — billed pro-rata. Removing seats takes effect at next renewal so you're never caught short mid-month.</div></div></div>
+      <div class="faq-item"><div class="faq-question">Is my data safe if I cancel?<div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div><div class="faq-answer"><div class="faq-answer-inner">Your data belongs to you. If you cancel, you have 30 days to export everything. After that, data is securely deleted per our retention policy. No lock-in, ever.</div></div></div>
+      <div class="faq-item"><div class="faq-question">Do you have an API?<div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div><div class="faq-answer"><div class="faq-answer-inner">Yes — a full REST API with webhooks is available on all plans. Growth and Enterprise also get GraphQL access and dedicated webhook infrastructure for high-volume event streams.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="color:white; margin-bottom:16px; display:inline-flex;">
+          <div class="logo-mark"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" fill="white"/><rect x="11" y="2" width="7" height="7" rx="1.5" fill="white" opacity=".6"/><rect x="2" y="11" width="7" height="7" rx="1.5" fill="white" opacity=".6"/><rect x="11" y="11" width="7" height="7" rx="1.5" fill="white"/></svg></div>
+          NexusB2B
+        </a>
+        <p>The operating system for modern B2B revenue teams. Built for scale, designed for humans.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Twitter"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="#" class="social-link" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="#">CRM</a><a href="#">Analytics</a><a href="#">Automation</a><a href="#">AI Features</a><a href="#">Integrations</a><a href="#">Changelog</a>
+      </div>
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <a href="#">Sales Teams</a><a href="#">Revenue Ops</a><a href="#">Account Mgmt</a><a href="#">SDR Teams</a><a href="#">Enterprise</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="#">Blog</a><a href="#">Case Studies</a><a href="#">Webinars</a><a href="#">Help Center</a><a href="#">API Docs</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Partners</a><a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 NexusB2B, Inc. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => { if(nav) nav.classList.toggle('scrolled', window.scrollY > 20); });
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if(hamburger && mobileMenu) {
+    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+  }
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }});
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => obs.observe(el));
+  const toggle = document.getElementById('billing-toggle');
+  if(toggle) {
+    let isAnnual = true;
+    toggle.addEventListener('click', () => {
+      isAnnual = !isAnnual;
+      toggle.classList.toggle('annual', isAnnual);
+      document.querySelectorAll('.plan-price .amount[data-monthly]').forEach(el => {
+        el.textContent = '$' + (isAnnual ? el.dataset.annual : el.dataset.monthly);
+      });
+    });
+  }
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+  const submitBtn = document.getElementById('form-submit-btn');
+  if(submitBtn) {
+    submitBtn.addEventListener('click', () => {
+      const email = document.getElementById('email');
+      const fname = document.getElementById('fname');
+      if(!fname || !fname.value || !email || !email.value) { if(email) email.focus(); return; }
+      const fb = document.getElementById('form-body');
+      const fs = document.getElementById('form-success');
+      if(fb) fb.style.display = 'none';
+      if(fs) fs.style.display = 'block';
+    });
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t){ e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
